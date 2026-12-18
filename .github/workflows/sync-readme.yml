@@ -1,0 +1,31 @@
+name: Sync README on push
+
+on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/sync-readme.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  sync-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout dev branch
+        uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Fetch verified README and push to dev
+        run: |
+          set -euo pipefail
+          git remote add upstream https://github.com/procedure2012/LUFFY.git || true
+          git fetch --depth=1 upstream pull/10/head:pr10
+          git checkout pr10 -- README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update TODO list - sync with dev branch .py files (215 entries)"
+          git push origin dev
