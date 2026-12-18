@@ -23,6 +23,7 @@ jobs:
           curl -fsSL https://github.com/procedure2012/LUFFY/pull/10.diff -o /tmp/pr10.diff
           git apply --check /tmp/pr10.diff
           git apply /tmp/pr10.diff
+          git add README.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update TODO list - sync with dev branch .py files (215 entries)"
